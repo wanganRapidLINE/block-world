@@ -76,8 +76,8 @@ npm run dev        # 開発サーバー → http://localhost:5173 をブラウ�
 
 | 曲名 | 原曲・旋律の出典 | 曲が終わったら |
 |---|---|---|
-| もう1クレジット | - | 「最終ラップの栄光」へ |
-| 最終ラップの栄光 | - | 「もう1クレジット」へ |
+| もう1クレジット | Generated AI | 「最終ラップの栄光」へ |
+| 最終ラップの栄光 | Generated AI | 「もう1クレジット」へ |
 | バディネリ | J. S. バッハ（Henrik Norbeck の abc 集） | ループ |
 | 軍隊行進曲 | シューベルト（Mutopia Project、パブリックドメイン） | ループ |
 | Ievan polkka | フィンランド伝承曲（Henrik Norbeck の abc 集） | ループ |
