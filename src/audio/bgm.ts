@@ -36,8 +36,11 @@ export class Bgm {
 
   constructor() {
     this.audio.preload = 'auto';
-    // <audio> で流すのはループしない曲だけなので、終わったら次の曲へ
-    this.audio.addEventListener('ended', () => this.playTrack(nextIndex(TRACKS, this.index)));
+    // <audio> で流すのはループしない曲だけなので、終わったら次の曲へ。
+    // ただし、フェードアウト中（ゲームは終わっている）に曲が終わった場合は進まない
+    this.audio.addEventListener('ended', () => {
+      if (this.wantPlaying) this.playTrack(nextIndex(TRACKS, this.index));
+    });
     // ブラウザは「画面のクリックやキー入力」の後でないと音を出させてくれない。
     // ゲームパッドのボタンだけで開始した場合に備え、次の操作で鳴らし直す
     const retry = () => {
