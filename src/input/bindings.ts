@@ -22,6 +22,8 @@ export interface Settings {
   bgmEnabled: boolean;
   /** BGMの音量 0〜100（0で無音） */
   bgmVolume: number;
+  /** ゲーム開始時に流す曲（bgm/ のファイル名から .mp3 を除いたもの） */
+  bgmTrack: string;
   sfxEnabled: boolean;
   /** 効果音の音量 0〜100 */
   sfxVolume: number;
@@ -68,6 +70,7 @@ export function defaultSettings(): Settings {
     touchPad: 'auto',
     bgmEnabled: true,
     bgmVolume: 60,
+    bgmTrack: '01-one_more_credit',
     sfxEnabled: true,
     sfxVolume: 60,
     mode: 'marathon',
@@ -92,6 +95,7 @@ export function loadSettings(): Settings {
     }
     if (isValidMs(saved.dasMs)) base.dasMs = saved.dasMs;
     if (isValidMs(saved.arrMs)) base.arrMs = saved.arrMs;
+    if (typeof saved.bgmTrack === 'string') base.bgmTrack = saved.bgmTrack;
     if (typeof saved.bgmEnabled === 'boolean') base.bgmEnabled = saved.bgmEnabled;
     if (typeof saved.sfxEnabled === 'boolean') base.sfxEnabled = saved.sfxEnabled;
     if (typeof saved.sfxVolume === 'number' && saved.sfxVolume >= 0 && saved.sfxVolume <= 100) {

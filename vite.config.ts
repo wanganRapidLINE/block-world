@@ -11,8 +11,8 @@ export default defineConfig(({ mode }) => ({
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
-        // 外でも遊べるよう、BGM の mp3 も含めて最初に開いたとき丸ごと保存する
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,mp3}'],
+        // 外でも遊べるよう、BGM の音声も含めて最初に開いたとき丸ごと保存する
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,mp3,ogg}'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
       includeAssets: ['icon.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],

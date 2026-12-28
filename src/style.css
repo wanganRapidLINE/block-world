@@ -108,8 +108,29 @@ body {
   color: #ffd0d6;
   font-weight: bold;
 }
-.level-row.disabled {
+.level-row.disabled,
+.bgm-row.disabled {
   opacity: 0.35;
+}
+.bgm-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bgm-row button {
+  width: 36px;
+  padding: 6px 0;
+}
+.bgm-row select {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid #343a6b;
+  border-radius: 8px;
+  padding: 6px 4px;
+  text-align: center;
 }
 .level-row {
   display: flex;
@@ -410,4 +431,33 @@ button.primary:hover {
 
 #pad-status {
   white-space: pre-line;
+}
+
+/* 横向きのスマホなど背の低い画面では、タイトル画面がはみ出ないように詰める */
+@media (max-height: 460px) {
+  #overlay {
+    gap: 6px;
+    padding: 4px 16px;
+  }
+  #overlay-title {
+    font-size: 24px;
+  }
+  #overlay-buttons {
+    gap: 5px;
+  }
+  #overlay-buttons button,
+  #overlay-buttons select {
+    padding-block: 4px;
+  }
+  #overlay-hint {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+}
+
+/* パッド・キーで選んでいる項目 */
+.cursor {
+  outline: 3px solid #ffd54a;
+  outline-offset: 2px;
+  border-radius: 8px;
 }
